@@ -19,7 +19,8 @@ and its Canoe setup.
 
 ## Configuration
 
-The Canoe entry is `linux`. Another one goes into
+The Canoe entry is `linux-abl`, as in the dual-boot guide of
+nx809j-mainline (before version 5 it was `linux`). Another one goes into
 `/data/adb/reboot-to-linux.conf`:
 
 ```
@@ -48,8 +49,12 @@ d8, zipalign and apksigner. It compiles against stubs of the Xposed API in
 
 ## Installing
 
-1. Install `out/reboot-to-linux-ksu.zip` in KernelSU and reboot.
-2. Install `out/lsposed/reboot-linux-lsposed.apk`, enable it in Vector/LSPosed
+Both files are on the
+[releases page](https://github.com/Reixo0/android-reboot-to-linux/releases);
+building puts them in `out/`.
+
+1. Install `reboot-to-linux-ksu.zip` in KernelSU and reboot.
+2. Install `reboot-linux-lsposed.apk`, enable it in Vector/LSPosed
    with the scope **System UI**, restart System UI.
 3. In KernelSU → Superuser, grant root to **Reboot to Linux**. It only runs the
    module's `action.sh arm`, then `svc power reboot`.
